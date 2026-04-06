@@ -1,0 +1,2762 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Программа планирования</title>
+	<link href="css/styles.css" rel="stylesheet">
+	<link href="css/fonts.css" rel="stylesheet">
+</head>
+<body style="margin:0; overflow: hidden">
+	<div class="wraper">
+		<nav class="side-bar">
+			<div class="sidebar-icon">
+				<img src="images/logo.png" style="width:40px; height:40px">
+			</div>
+			<div class= "side-bar_items">
+				<div class= "side-bar_buttons top">
+					<button id="side-bar_database"><img src="images/icon-database.png" style="width:30px; height:30px"></button>
+					<button><img src="images/icon-refresh.png" style="width:30px; height:30px"></button>
+					<button><img src="images/icon-set.png" style="width:30px; height:30px"></button>
+				</div>
+				<div class= "side-bar_buttons bottom">
+					<button><img src="images/icon-bell.png" style="width:30px; height:30px"></button>	
+				</div>
+			</div>
+		</nav>
+		<div class="submenu" id="submenu1">
+			<ul>
+				<li>
+					<a class="submenu_item">
+						<div class="database-image">
+							<img src="images/circledb.svg" style="width:16px; height:16px">
+						</div>
+						<span id="database-name">
+							<span class="submenu_text" id="submenu_database-name">Data_Base_1</span>
+						</span>
+						<u class="item-hepertext">Изм.</u>
+					</a>
+				</li>
+				<li class="dropdown">
+					<a class="submenu_item">
+						
+							<span class="submenu_text">Общие данные</span>
+						
+						<ul class="dropdown-menu">
+								<li id="spaceports_open">
+									<span>
+										<span class="dropdown-menu_text">Космодромы</span>
+									</span>
+								</li>
+								<li id="control-points_open">
+									<span>
+										<span class="dropdown-menu_text">Пункты управления</span>
+									</span>
+								</li>
+								<li id="orbit-types_open">
+									<span class="dropdown-menu_text">Виды орбит</span>
+								</li>
+								<li id="onboard-systems_open">
+									<span>
+										<span class="dropdown-menu_text">Бортовые системы</span>
+									</span>
+								</li>
+								<li id="types-rts_open">
+									<span>
+										<span class="dropdown-menu_text">Виды РТС</span>
+									</span>
+								</li>
+								<li id="rts-operation-mods_open">
+									<span>
+										<span class="dropdown-menu_text">Режимы работы РТС</span>
+									</span>
+								</li>
+								<li id="restrictions_open">
+									<span>
+										<span class="dropdown-menu_text">Ограничения</span>
+									</span>
+								</li>
+								<li id="dynamic-operations_open">
+									<span>
+										<span class="dropdown-menu_text">Динамические операции</span>
+									</span>
+								</li>
+								<li id="list-of-commands_open"> 
+									<span>
+										<span class="dropdown-menu_text">Список команд</span>
+									</span>
+								</li>
+						</ul>
+					</a>
+				</li>
+				<li class="dropdown">
+					<a class="submenu_item">
+						<span>
+							<span class="submenu_text">Данные по РН</span>
+						</span>	
+						<ul class="dropdown-menu">
+							<li id="list-rn_open">
+								<span>
+									<span class="dropdown-menu_text">Список РН</span>
+								</span>
+							</li>
+							<li id="composition-kip-ksiso_open">
+								<span>
+									<span class="dropdown-menu_text">Состав КИП КСИСО</span>
+								</span>
+							</li>
+							<li id="means-kip-ksiso_open">
+								<span>
+									<span class="dropdown-menu_text">Средства КИП КСИСО</span>
+								</span>
+							</li>
+							<li id="types-rkn_open">
+								<span>
+									<span class="dropdown-menu_text">Виды РКН</span>
+								</span>
+							</li>
+						</ul>
+					</a>
+				</li>
+				<li class="dropdown">
+					<a class="submenu_item">
+						<span>
+							<span class="submenu_text">Данные по РБ</span>
+						</span>
+						<ul class="dropdown-menu">
+							<li id="list-rb_open">
+								<span>
+									<span class="dropdown-menu_text">Список РБ</span>
+								</span>
+							</li>
+							<li id="composition-bik-rb_open">
+								<span>
+									<span class="dropdown-menu_text">Состав БИК РБ</span>
+								</span>
+							</li>
+							<li id="ground-means_open">
+								<span>
+									<span class="dropdown-menu_text">Наземные средства</span>
+								</span>
+							</li>
+						</ul>	
+					</a>	
+				</li>
+				<li class="dropdown">
+					<a class="submenu_item">
+						<span>
+							<span class="submenu_text">Данные по НКУ РБ</span>
+						</span>
+						<ul class="dropdown-menu">
+							<li id="list-nku-rb_open">
+								<span>
+									<span class="dropdown-menu_text">Список НКУ(НИК) РБ</span>
+								</span>
+							</li>
+							<li id="composition-nku-rb_open">
+								<span>
+									<span class="dropdown-menu_text">Состав НКУ(НИК) РБ</span>
+								</span>
+							</li>
+							<li id="composition-rts-kip_open">
+								<span>
+									<span class="dropdown-menu_text">Состав РТС КИП</span>
+								</span>
+							</li>
+						</ul>	
+					</a>	
+				</li>
+				<li class="dropdown" style="border:none">
+					<a class="submenu_item">
+						<span>
+							<span class="submenu_text">Данные по СР</span>
+						</span>	
+						<ul class="dropdown-menu">
+							<li id="list-sr_open">
+								<span>
+									<span class="dropdown-menu_text">Список СР</span>
+								</span>
+							</li>
+							<li id="composition-rts-sr_open">
+								<span>
+									<span class="dropdown-menu_text">Состав РТС СР</span>
+								</span>
+							</li>
+						</ul>
+					</a>	
+				</li>
+			</ul>
+		</div>
+		<div class="Main-content">
+			<div class="Place1">
+				<span class="subtitle">Главная</span>
+				<div style="display:flex; align-items: center;">
+					<span class="title">Программа планирования</span>
+					<div class="totalRecords">
+						<span id="version">Версия 3.10</span>
+					</div>
+				</div>
+			</div>
+			<div class="Place2">
+				<div class="list-of-starts_content">
+					<div class="list-of-starts_content-top">
+						<div style="display:flex; align-items: center;">
+							<span class="headline">Список запусков</span>
+							<div class="totalRecords">
+								<span id="total-records-of-list-of-starts">15 записей</span>
+							</div>
+						</div>
+					</div>
+					<div class="list-of-starts_content-mid">
+						<div class="filtration-menu">
+							<div style="display: flex;">
+								<span class="filtration-type">Фильтр:</span>
+								<div class="data-box_item">
+									<div class="filtration-element" id="rb">
+										<p class="input-item__text">РБ</p>
+										<div class="input-select__count count-selected d-none">
+											<p class="count-selected__value"></p>
+										</div> 
+										<svg class="input-select__reset d-none" width="12" height="12" viewBox="0 0 12 12" data-filter-category="filter_upper-stage">
+											<rect id="Прямоугольник_273" data-name="Прямоугольник 273" width="12" height="12" fill="none"/>
+											<line id="Линия_348" data-name="Линия 348" x2="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+											<line id="Линия_349" data-name="Линия 349" x1="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+										</svg>
+										<div class="input-select__open open-overlay">
+											<svg class="open-overlay__icon" width="12" height="12" viewBox="0 0 12 12">
+												<rect id="Прямоугольник_402" data-name="Прямоугольник 402" width="12" height="12" fill="none"/>
+												<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+											</svg>
+										</div>
+									</div>
+									<div class="select-overlay box-overlay" style="display:none" data-overlay="rb" data-filter-category="filter_upper-stage">
+										<div class="select-overlay__list">
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Фрегат</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Бриз-М</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">14С144</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">14С67</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">14С48</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">14С78</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+										</div>
+									</div> 
+								</div>
+								<div class="data-box_item">
+									<div class="filtration-element" id="rn">
+										<p class="input-item__text">РН</p>
+										<div class="input-select__count count-selected d-none">
+											<p class="count-selected__value"></p>
+										</div> 
+										<svg class="input-select__reset d-none" width="12" height="12" viewBox="0 0 12 12" data-filter-category="filter_launch-vehicle">
+											<rect id="Прямоугольник_273" data-name="Прямоугольник 273" width="12" height="12" fill="none"/>
+											<line id="Линия_348" data-name="Линия 348" x2="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+											<line id="Линия_349" data-name="Линия 349" x1="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+										</svg>
+										<div class="input-select__open open-overlay">
+											<svg class="open-overlay__icon" width="12" height="12" viewBox="0 0 12 12">
+												<rect id="Прямоугольник_402" data-name="Прямоугольник 402" width="12" height="12" fill="none"/>
+												<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+											</svg>
+										</div>
+									</div>
+									<div class="select-overlay box-overlay" style="display:none" data-overlay="rn" data-filter-category="filter_launch-vehicle">
+										<div class="select-overlay__list">
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Союз-2.1б</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Союз-2.1а</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Ангара-1.2</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="data-box_item">
+									<div class="filtration-element" id="spaceports_element">
+										<p class="input-item__text">Космодром</p>
+										<div class="input-select__count count-selected d-none">
+											<p class="count-selected__value"></p>
+										</div> 
+										<svg class="input-select__reset d-none" width="12" height="12" viewBox="0 0 12 12" data-filter-category="filter_spaceport">
+											<rect id="Прямоугольник_273" data-name="Прямоугольник 273" width="12" height="12" fill="none"/>
+											<line id="Линия_348" data-name="Линия 348" x2="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+											<line id="Линия_349" data-name="Линия 349" x1="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+										</svg>
+										<div class="input-select__open open-overlay">
+											<svg class="open-overlay__icon" width="12" height="12" viewBox="0 0 12 12">
+												<rect id="Прямоугольник_402" data-name="Прямоугольник 402" width="12" height="12" fill="none"/>
+												<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+											</svg>
+										</div>
+									</div>
+									<div class="select-overlay box-overlay" style="display:none" data-overlay="spaceports_element" data-filter-category="filter_spaceport">
+										<div class="select-overlay__list">
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Плесецк</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Восточный</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Байконур</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="data-box_item">
+									<div class="filtration-element" id="status">
+										<p class="input-item__text">Статус</p>
+										<div class="input-select__count count-selected d-none">
+											<p class="count-selected__value"></p>
+										</div> 
+										<svg class="input-select__reset d-none"  width="12" height="12" viewBox="0 0 12 12" data-filter-category="filter_status">
+											<rect id="Прямоугольник_273" data-name="Прямоугольник 273" width="12" height="12" fill="none"/>
+											<line id="Линия_348" data-name="Линия 348" x2="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+											<line id="Линия_349" data-name="Линия 349" x1="9" y2="9" transform="translate(1.5 1.5)" fill="none" stroke="#000" stroke-width="1"/>
+										</svg>
+										<div class="input-select__open open-overlay">
+											<svg class="open-overlay__icon" width="12" height="12" viewBox="0 0 12 12">
+												<rect id="Прямоугольник_402" data-name="Прямоугольник 402" width="12" height="12" fill="none"/>
+												<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+											</svg>
+										</div>
+									</div>
+									<div class="select-overlay box-overlay" style="display:none" data-overlay="status" data-filter-category="filter_status">
+										<div class="select-overlay__list">
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Выполнен</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+											<div class="select-overlay__item">
+												<p class="select-overlay__value">Не выполнен</p>
+												<div class="select-overlay__wrap">
+													<svg class="select-overlay__status" width="18" height="17" viewBox="0 0 18 17" style="display: none">
+														<rect id="Прямоугольник_450" data-name="Прямоугольник 450" width="18" height="17" fill="none"/>
+														<path id="Контур_130" data-name="Контур 130" d="M-17579.207,15860.178l3.738,4.065,7.363-7" transform="translate(17582.707 -15851.743)" fill="none" stroke-linejoin="round" stroke-width="1"/>
+													</svg>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>	
+							<div class="sorting-container" id="sorting-block" data-sort-container>
+								<span class="input-item__text">Сортировка:</span> 
+								<div class="sorting-type_block" data-sort-trigger>
+									<span class="sorting-type_selected" data-sort-selected>По умолчанию</span>
+									<svg class="open-overlay-sort__icon" data-sort-icon width="12" height="12" viewBox="0 0 12 12">
+										<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+									</svg>
+								</div>
+								<div class="select-overlay sorting-overlay" data-sort-overlay="sorting-block" style="display: none;">
+									<div class="select-overlay__list">
+										<div class="select-overlay__item" data-sort="default">
+											<p class="select-overlay__value">По умолчанию</p>
+										</div>
+										<div class="select-overlay__item" data-sort="desc">
+											<p class="select-overlay__value">По убыванию даты старта</p>
+										</div>
+										<div class="select-overlay__item" data-sort="asc">
+											<p class="select-overlay__value">По возрастанию даты старта</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>	
+						<button onclick="openCreationMenu()" class="CreateStart" id="open-context-menu">+ Создать запуск</button>
+					</div>
+					<div class="list-of-starts_content-bottom">
+						<table class = "List-of-starts_table" id="list-of-starts_table">
+							<thead>
+								<tr>
+									<td>#ID</td>
+									<td>Дата старта</td>
+									<td>Время старта</td>
+									<td>РБ</td>
+									<td>Усл. номер РБ</td>
+									<td>РН</td>
+									<td>КА</td>
+									<td>Космодром</td>
+									<td>Статус</td>
+								</tr>
+							</thead>
+							<tbody>
+								<tr data-id="1" data-main-start="12:00:45&2024-12-24&10" data-backup-start="13:00:00&2024-12-24&5" data-spaceport="Плесецк&12" data-launch-vehicle="Союз-2.1б&14Ф322&2025-01" data-booster="Фрегат&А350&5678&52" data-spacecraft="14Ф322&001" data-status="true" data-details="Мин.Обр.&Исследование">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#1</span></label></td>
+									<td>2024-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-id="2" data-main-start="12:50:45&2024-12-07&10" data-backup-start="13:00:45&2024-12-07&5" data-spaceport="Восточный&12" data-launch-vehicle="Союз-2.1а&14Ф322&2025-01" data-booster="11С861&А350&5678&52" data-spacecraft="Глонасс-М&001" data-status="false" data-details="Мин.Обр.&Исследование">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#2</span></label></td>
+									<td>2024-12-07</td>
+									<td>12:50:45</td>
+									<td data-filter-category="filter_upper-stage">11С861</td>
+									<td>А366</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1а</td>
+									<td>Глонасс-М</td>
+									<td data-filter-category="filter_spaceport">Восточный</td>
+									<td data-filter-category="filter_status"><span class="false-start">Не выполнен</span></td>
+								</tr>
+								<tr data-id="3" data-main-start="19:30:45&2024-11-12&10" data-backup-start="20:00:45&2024-11-12&5" data-spaceport="Восточный&12" data-launch-vehicle="Ангара-1.2&14Ф322&2025-01" data-booster="Фрегат&А350&5678&52" data-spacecraft="14Ф322&001" data-status="true" data-details="Мин.Обр.&Исследование">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#3</span></label></td>
+									<td>2024-11-12</td>
+									<td>19:30:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Ангара-1.2</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Восточный</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-id="4" data-main-start="19:30:45 2024-10-27 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#4</span></label></td>
+									<td>2024-10-27</td>
+									<td>18:03:10</td>
+									<td data-filter-category="filter_upper-stage">Бриз-М</td>
+									<td>А353</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>Экспресс-АМ7</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="false-start">Не выполнен</span></td>
+								</tr>
+								<tr data-id="5" data-main-start="19:30:45 2024-10-05 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#5</span></label></td>
+									<td>2024-10-05</td>
+									<td>13:55:38</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А366</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>Глонасс-М</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="false-start">Не выполнен</span></td>
+								</tr>
+								<tr data-id="6" data-main-start="19:30:45 2024-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#6</span></label></td>
+									<td>2024-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2024-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#7</span></label></td>
+									<td>2024-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2024-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#8</span></label></td>
+									<td>2024-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2021-07-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#9</span></label></td>
+									<td>2021-07-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2026-11-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#10</span></label></td>
+									<td>2026-11-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="false-start">Не выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2002-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#11</span></label></td>
+									<td>2002-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2025-10-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#12</span></label></td>
+									<td>2025-10-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2007-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#13</span></label></td>
+									<td>2007-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2008-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#14</span></label></td>
+									<td>2008-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2009-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#15</span></label></td>
+									<td>2009-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-id="16" data-main-start="12:00:45 2024-12-23 5" data-backup-start="13:00:00 2024-12-24 6" data-spaceport="Плесецк 12" data-launch-vehicle="Союз-2.1б 14Ф322 2025-01" data-booster="Фрегат А350 5678 52" data-spacecraft="Спутник-1 001" data-status="true" data-details="Роскосмос Исследование">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#16</span></label></td>
+									<td>2024-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2017-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><sapn>#17</sapn></label></td>
+									<td>2017-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2018-10-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#18</span></label></td>
+									<td>2018-10-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2018-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox"><span>#19</span></label></td>
+									<td>2018-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2019-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#20</label></td>
+									<td>2019-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2020-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#21</label></td>
+									<td>2020-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2021-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#22</label></td>
+									<td>2021-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2022-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#23</label></td>
+									<td>2022-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-main-start="19:30:45 2023-12-23 10">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#24</label></td>
+									<td>2023-12-23</td>
+									<td>12:00:45</td>
+									<td data-filter-category="filter_upper-stage">Фрегат</td>
+									<td>А350</td>
+									<td data-filter-category="filter_launch-vehicle">Союз-2.1б</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Плесецк</td>
+									<td data-filter-category="filter_status"><span class="true-start">Выполнен</span></td>
+								</tr>
+								<tr data-id="25" data-main-start="11:00:41&2001-06-20&5" data-backup-start="13:00:00&2001-06-20&6" data-spaceport="Байконур&34" data-launch-vehicle="Ангара-1.2&14Ф322&2025-01" data-booster="" data-spacecraft="14Ф322&001" data-status="false" data-details="Роскосмос&Исследование">
+									<td><label><input class="list-of-starts_checkbox" type="checkbox">#25</label></td>
+									<td>2001-06-20</td>
+									<td>11:00:41</td>
+									<td data-filter-category="filter_upper-stage"></td>
+									<td></td>
+									<td data-filter-category="filter_launch-vehicle">Ангара-1.2</td>
+									<td>14Ф322</td>
+									<td data-filter-category="filter_spaceport">Байконур</td>
+									<td data-filter-category="filter_status"><span class="false-start">Не выполнен</span></td>
+								</tr>
+							</tbody>
+						</table>
+						<div class="pagination" id="list-of-starts_pagination">
+
+						</div>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<div id="creation-menu" class="edit-menu" style="display: none">
+		<div class="edit-menu-list">
+			<div class="edit-menu-list_item header">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Создание запуска</span>
+					<div class="totalRecords">
+						<span id="edit-menu_tr-id">#19</span>
+					</div>
+				</div>
+				<button class="close-buttons" id="close-creation-menu"><img src="images/close.png" style="width:18px; height:18px"></button>
+			</div>
+			<div style="scrollbar-gutter: stable; overflow: overlay;">
+			<div class="edit-menu-list_item unit">
+				<span class="menu-title">Основной старт</span>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Время старта<input class="edit-menu_input-field" type="time" id="creation-menu_main-start_time-start" step="1">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Дата старта<input class="edit-menu_input-field" type="date" id="creation-menu_main-start_date-start">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							dt ОТП(с)<input class="edit-menu_input-field" type="text" id="creation-menu_main-start_dt">
+						<label>
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<span class="menu-title">Резервный старт</span>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Время старта<input class="edit-menu_input-field" type="time" id="creation-menu_backup-start_time-start" step="1">
+						<label>
+					</div>
+					<div class="input-one">
+						<label>
+							Дата старта<input class="edit-menu_input-field" type="date" id="creation-menu_backup-start_date-start">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							dt ОТП(с)<input class="edit-menu_input-field" type="text" id="creation-menu_backup-start_dt">
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<span class="menu-title">Космодром</span>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Наименование<input class="edit-menu_input-field" type="text" id="creation-menu_spaceport_name" list="spaceport_name_options">
+							<datalist id="spaceport_name_options">
+								<option value="Плесецк">
+								<option value="Восточный">
+								<option value="Байконур">
+							</datalist>
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Номер ПУ<input class="edit-menu_input-field" type="text" id="creation-menu_spaceport_number">
+						</label>
+					</div>
+					<div class="input-one" style="visibility:hidden;">
+						<div class="labelline">dt ОТП(с)</div>
+						<input class="edit-menu_input-field" type="text">
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<span class="menu-title">РН</span>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Тип<input class="edit-menu_input-field" type="text" id="creation-menu_launch-vehicle_type" list="launch-vehicle_type_options">
+							<datalist id="launch-vehicle_type_options">
+								<option value="Союз-2.1б">
+								<option value="Ангара-1.2">
+								<option value="Союз-2.1а">
+							</datalist>
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Заводской номер<input class="edit-menu_input-field" type="text" id="creation-menu_launch-vehicle_serial-number">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Летный номер<input class="edit-menu_input-field" type="text" id="creation-menu_launch-vehicle_flight-number">
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<div style="display: flex; align-items: center;">
+					<span class="menu-title">РБ</span>
+					<label class="checkbox-label">
+						<input class="edit-menu_checkbox" type="checkbox" id="creation-menu_booster-checkbox">Запуск без РБ
+					</label>
+				</div>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Тип<input class="edit-menu_input-field" type="text" id="creation-menu_booster_type" list="booster_type_options">
+							<datalist id="booster_type_options">
+								<option value="Фрегат">
+								<option value="11С861">
+								<option value="Бриз-М">
+							</datalist>
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Заводской номер<input class="edit-menu_input-field" type="text" id="creation-menu_booster_serial-number">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Летный номер<input class="edit-menu_input-field" type="text" id="creation-menu_booster_flght-number">
+						</label>
+					</div>
+				</div>
+				<div class="input-one" style="padding-top: 2%;">
+					<label>
+						Усл. номер<input class="edit-menu_input-field" type="text" id="creation-menu_booster_reference-number">
+					</label>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<span class="menu-title">КА</span>
+				<div class="edit-menu_input-group">
+					<div class="input-one">
+						<label>
+							Тип<input class="edit-menu_input-field" type="text" id="creation-menu_spacecraft_type">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Летный номер<input class="edit-menu_input-field" type="text" id="creation-menu_spacecraft_fight-number">
+						</label>
+					</div>
+					<div class="input-one" style="visibility:hidden;">
+						<div class="labelline">dt ОТП(с)</div>
+						<input class="edit-menu_input-field" type="text">
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item unit">
+				<div style=" display:flex; justify-content: flex-start; align-items: center;">
+					<span class="menu-title">Статус</span>
+					<div class="edit-menu_switch">
+						<input class="switch" type="checkbox" id="creation-menu_switch">
+						<label for="creation-menu_switch" class="switch-label"></label>
+					</div>
+					<label class="creation-menu_switch_label">Не выполнен</label>
+				</div>
+			</div>
+			<div class="edit-menu-list_item_details unit">
+				<div class="item-title">
+					<span class="menu-title">Детали</span>
+					<button class="toggle-button">
+						<span class="arrow">
+						<svg class="edit-menu-list__icon" data-sort-icon width="12" height="12" viewBox="0 0 12 12" style="rotate:calc(90deg);">
+							<path id="Контур_124" data-name="Контур 124" d="M-6501.238-3046.312l2,2,1,1-3,3" fill="none" transform="translate(6505.737 3049.312)" stroke-linejoin="round" stroke-width="1"/>
+						</svg></span>
+					</button>
+				</div>
+				<div class="edit-menu_input-group_details hidden">
+					<div class="input-one">
+						<label>
+							Заказчик<input class="edit-menu_input-field" type="text" id="creation-menu_details_customer" style="width:100%;">
+						</label>
+					</div>
+					<div class="input-one">
+						<label>
+							Цель запуска<input class="edit-menu_input-field" type="text" id="creation-menu_details_objective" style="width:100%;">
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="edit-menu-list_item footer">
+				<button class="context-menu-buttons" id="creation-menu_cancel-pusk">Отмена</button>
+				<button onclick="createNewRowMainTable()" class="context-menu-buttons" id="creation-menu_create-pusk" style="display:none">Создать</button>
+				<button onclick = "applyEditChanges()" class="context-menu-buttons" id="creation-menu_edit-pusk" style="display:none">Применить</button>
+			</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="types-rts">
+		<div class="types-rts_content">
+			<div class="types-rts_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Виды РТС</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="types-rts_total-records"></span>
+					</div>		
+				</div>	
+				<button class="close-buttons" id="types-rts_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="types-rts_content-mid">
+				
+				<table class = "RTS-table" id="types-rts_table">
+					<thead>
+						<tr>
+							<th id="types-rts_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Номер</th>
+							<th>Тип</th>
+							<th>Списано</th>
+							<th>Принадлежность</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="МПРС"></td>
+							<td><input class="input-cell" value="с76"></td>
+							<td><input class="input-cell" value="14Н70"></td>
+							<td>
+								<div style="display: flex; justify-content: space-between; padding: 0 12px;">
+									<span class="statusOption">Нет</span>
+									<div class="open-overlay" onclick="toggleDropdown(this, 'status')">
+										<svg class="data-box__icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" style="stroke:black">
+											<g transform="translate(2 6) rotate(-90)">
+												<path d="M-6501.238-3046.312l2.667,3,1.333,1.5-4,4.5" transform="translate(-6499.738 -3036.812) rotate(180)" fill="none" stroke-linejoin="round" stroke-width="1.5"/>
+											</g>
+										</svg>
+									</div>
+									<!— Выпадающее меню для статуса (ДА / НЕТ) —>
+									<div class="table-dropdown-menu status-dropdown">
+										<div onclick="selectOption(this, 'Да')">Да</div>
+										<div onclick="selectOption(this, 'Нет')">Нет</div>
+									</div>
+								</div>
+							</td>
+							<td>
+								<div style="display: flex; justify-content: space-between; padding: 0 12px;">
+									<span class="rbOption">РБ</span>
+									<div class="open-overlay" onclick="toggleDropdown(this, 'rb')">
+										<svg class="data-box__icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" style="stroke:black">
+											<g transform="translate(2 6) rotate(-90)">
+												<path d="M-6501.238-3046.312l2.667,3,1.333,1.5-4,4.5" transform="translate(-6499.738 -3036.812) rotate(180)" fill="none" stroke-linejoin="round" stroke-width="1.5"/>
+											</g>
+										</svg>
+									</div>
+									<!— Выпадающее меню для РН/РБ —>
+									<div class="table-dropdown-menu rb-dropdown">
+										<div onclick="selectOption(this, 'РН')">РН</div>
+										<div onclick="selectOption(this, 'РБ')">РБ</div>
+										<div onclick="selectOption(this, 'РН и РБ')">РН и РБ</div>
+									</div>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<div id="types-rts_pagination"></div>	
+			</div>
+			<div class="types-rts_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="list-sr">
+		<div class="modal-window_content list-sr_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Список СР</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="list-sr_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="list-sr_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table list-SR-table" id="list-sr_table">
+					<thead>
+						<tr>
+							<th id="list-sr_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Идентификтор ЦУРС</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Луч-5А"></td>
+							<td><input class="input-cell" value="670"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Луч-5А"></td>
+							<td><input class="input-cell" value="670"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Луч-5А"></td>
+							<td><input class="input-cell" value="670"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="list-sr_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="spaceports">
+		<div class="modal-window_content spaceports_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Космодромы</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="spaceports_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="spaceports_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table spaceports-table" id="spaceports_table">
+					<thead>
+						<tr>
+							<th id="spaceports_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Обозначение</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" ></td>
+							<td><input class="input-cell" value="Плесецк"></td>
+							<td><input class="input-cell" value="1 ГИК"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" ></td>
+							<td><input class="input-cell" value="Байконур"></td>
+							<td><input class="input-cell" value="5"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox"></td>
+							<td><input class="input-cell" value="Восточный"></td>
+							<td><input class="input-cell" value="3"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="spaceports_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="rts-operation-mods">
+		<div class="modal-window_content rts-operation-mods_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Режимы работы РТС</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="rts-operation-mods_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="rts-operation-mods_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table rts-operation-mods-table" id="rts-operation-mods_table">
+					<thead>
+						<tr>
+							<th id="rts-operation-mods_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Обозначение</th>
+							<th>Тип Режима</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Прием ТМИ"></td>
+							<td><input class="input-cell" value="р12"></td>
+							<td><input class="input-cell" value="ТМИ"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Передача зап. ТМИ"></td>
+							<td><input class="input-cell" value="р45"></td>
+							<td><input class="input-cell" value="ТМИ"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="ИТНП"></td>
+							<td><input class="input-cell" value="р17"></td>
+							<td><input class="input-cell" value="ИТНП"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Выдача ФК и ЧК"></td>
+							<td><input class="input-cell" value="р50"></td>
+							<td><input class="input-cell" value="КПИ"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="rts-operation-mods_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="orbit-types">
+		<div class="modal-window_content orbit-types_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Виды орбит</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="orbit-types_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="orbit-types_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table orbit-types-table" id="orbit-types_table">
+					<thead>
+						<tr>
+							<th id="orbit-types_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Опорная"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Переходная"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Промежуточная"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Целевая"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="orbit-types_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="control-points">
+		<div class="modal-window_content control-points_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Пункты управления</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="control-points_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="control-points_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table control-points-table" id="control-points_table">
+					<thead>
+						<tr>
+							<th id="control-points_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Номер 1</th>
+							<th>Номер 2</th>
+							<th>Примечание 1</th>
+							<th>Примечание 2</th>
+							<th>Списано</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="ИП-1"></td>
+							<td><input class="input-cell" value="71"></td>
+							<td><input class="input-cell" value="101"></td>
+							<td><input class="input-cell" value="Осадка в/ч"></td>
+							<td><input class="input-cell" value="Байконур пл."></td>
+							<td><input class="input-cell" value="нет"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="ИП-2"></td>
+							<td><input class="input-cell" value="102"></td>
+							<td><input class="input-cell" value="102"></td>
+							<td><input class="input-cell" value="Мыслитель в/ч"></td>
+							<td><input class="input-cell" value="Байконур пл.44"></td>
+							<td><input class="input-cell" value="нет"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="ИП-3"></td>
+							<td><input class="input-cell" value="103"></td>
+							<td><input class="input-cell" value="103"></td>
+							<td><input class="input-cell" value="Объезд в/ч"></td>
+							<td><input class="input-cell" value="Байконур пл."></td>
+							<td><input class="input-cell" value="нет"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="ИП-5"></td>
+							<td><input class="input-cell" value="84"></td>
+							<td><input class="input-cell" value="84"></td>
+							<td><input class="input-cell" value="Наутилус в/ч"></td>
+							<td><input class="input-cell" value="Байконур пл.23"></td>
+							<td><input class="input-cell" value="нет"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="control-points_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="onboard-systems">
+		<div class="modal-window_content onboard-systems_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Бортовые системы</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="onboard-systems_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="onboard-systems_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table onboard-systems-table" id="onboard-systems_table">
+					<thead>
+						<tr>
+							<th id="onboard-systems_create"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Списано</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Квант-ВД"></td>
+							<td><input class="input-cell" value="Нет"></td>
+
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="БПО 38Г6"></td>
+							<td><input class="input-cell" value="Нет"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='БРМ "Ритм-KU"'></td>
+							<td><input class="input-cell" value="Нет"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="БР-9ДМ-01"></td>
+							<td><input class="input-cell" value="Нет"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="onboard-systems_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="list-nku-rb">
+		<div class="modal-window_content list-nku-rb_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Список НКУ(НИК) РБ</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="list-nku-rb_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="list-nku-rb_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table list-nku-rb-table" id="list-nku-rb_table">
+					<thead>
+						<tr>
+							<th id="list-nku-rb_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование</th>
+							<th>Обозначение</th>
+							<th>Тип РБ</th>
+							<th>Списано</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='НИК РБ "Квант-ВД"'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value="Бриз-М"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='НИК РБ "Фрегат"'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value="Фрегат"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='НИК БВ "Волга"'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value="БВ Волга"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='НКУ РБ 11С861'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value="11С861"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='НКУ РБ 11С861-03'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value="11С861-03"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="list-nku-rb_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="restrictions">
+		<div class="modal-window_content restrictions_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Ограничения</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="restrictions_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="restrictions_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table restrictions-table" id="restrictions_table">
+					<thead>
+						<tr>
+							<th id="restrictions_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>КИП</th>
+							<th>Средство</th>
+							<th>Режим огр.</th>
+							<th>Дата начала</th>
+							<th>Время начала</th>
+							<th>Дата оконч.</th>
+							<th>Время оконч.</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='100'></td>
+							<td><input class="input-cell" value="с12"></td>
+							<td><input class="input-cell" value="Факультатив"></td>
+							<td><input class="input-cell" value="12.03.2024"></td>
+							<td><input class="input-cell" value="00:05:20"></td>
+							<td><input class="input-cell" value="12.03.2024"></td>
+							<td><input class="input-cell" value="00:05:20"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='101'></td>
+							<td><input class="input-cell" value="с60"></td>
+							<td><input class="input-cell" value="РВР"></td>
+							<td><input class="input-cell" value="13.04.2024"></td>
+							<td><input class="input-cell" value="13:17:38"></td>
+							<td><input class="input-cell" value="13.04.2024"></td>
+							<td><input class="input-cell" value="13:17:38"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='102'></td>
+							<td><input class="input-cell" value="с54"></td>
+							<td><input class="input-cell" value="Задержка"></td>
+							<td><input class="input-cell" value="03.01.2024"></td>
+							<td><input class="input-cell" value="02:57:46"></td>
+							<td><input class="input-cell" value="03.01.2024"></td>
+							<td><input class="input-cell" value="02:57:46"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="restrictions_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="dynamic-operations">
+		<div class="modal-window_content dynamic-operations_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Динамические операции</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="dynamic-operations_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="dynamic-operations_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table dynamic-operations-table" id="dynamic-operations_table">
+					<thead>
+						<tr>
+							<th id="dynamic-operations_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование ДО</th>
+							<th>Тип операции</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Разворот 1"></td>
+							<td><input class="input-cell" value="РЗВ"></td>
+
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Разворот 3"></td>
+							<td><input class="input-cell" value="РЗВ"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='Разворот 4"'></td>
+							<td><input class="input-cell" value="РЗВ"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Разворот 10"></td>
+							<td><input class="input-cell" value="РЗВ"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="dynamic-operations_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="list-rn">
+		<div class="modal-window_content list-rn_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Список РН</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="list-rn_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="list-rn_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table list-rn-table" id="list-rn_table">
+					<thead>
+						<tr>
+							<th id="list-rn_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Тип РН</th>
+							<th>Примечание</th>
+							<th>Изготовитель</th>
+							<th>Космодром</th>
+							<th>Списано</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Союз-ФГ"></td>
+							<td><input class="input-cell" value="11А511ФГ"></td>
+							<td><input class="input-cell" value='АО ЦСКБ "Прогресс"'></td>
+							<td><input class="input-cell" value="Байконур"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Протон-М"></td>
+							<td><input class="input-cell" value="8К82КМ"></td>
+							<td><input class="input-cell" value='АО "ГКНПЦ им.М.В.Хруничева"'></td>
+							<td><input class="input-cell" value="Байконур"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Союз-2"></td>
+							<td><input class="input-cell" value="14А14"></td>
+							<td><input class="input-cell" value='АО ЦСКБ "Прогресс"'></td>
+							<td><input class="input-cell" value="Плесецк"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Ангара-А5"></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value='АО "ГКНПЦ им.М.В.Хруничева"'></td>
+							<td><input class="input-cell" value="Плесецк"></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="list-rn_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="list-rb">
+		<div class="modal-window_content list-rb_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Список РБ</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="list-rb_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="list-rb_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table list-rb-table" id="list-rb_table">
+					<thead>
+						<tr>
+							<th id="list-rb_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Тип РБ</th>
+							<th>Примечание</th>
+							<th>Изготовитель</th>
+							<th>Списано</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Бриз-М"></td>
+							<td><input class="input-cell" value="14С43"></td>
+							<td><input class="input-cell" value='КБ "Салют"'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Фрегат"></td>
+							<td><input class="input-cell" value="14С44"></td>
+							<td><input class="input-cell" value='АО "НПО Лавочкина"'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="11С861"></td>
+							<td><input class="input-cell" value="нет данных"></td>
+							<td><input class="input-cell" value='ПАО РКК "Энергия"'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='БВ "Волга"'></td>
+							<td><input class="input-cell" value="14С46"></td>
+							<td><input class="input-cell" value='нет данных'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='11С861-03'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value='ПАО РКК "Энергия"'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value='14С48'></td>
+							<td><input class="input-cell" value=""></td>
+							<td><input class="input-cell" value='ПАО РКК "Энергия"'></td>
+							<td><select class="select-cell"><option>Да</option><option>Нет</option></select></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="list-rb_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="list-of-commands">
+		<div class="modal-window_content list-of-commands_content">
+			<div class="modal-window_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Список команд</span>	
+					<div class="totalRecords">
+						<span class="total-records_span" id="list-of-commands_total-records"></span>
+					</div>		
+				</div>	
+				<button type="button" class="close-buttons" id="list-of-commands_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+				
+			</div>
+			<div class="modal-window_content-mid">
+				<table class = "modal-window-table list-of-commands-table" id="list-of-commands_table">
+					<thead>
+						<tr>
+							<th id="list-of-commands_create-new"><img src="images/plus.png" style="width:16px; height: 16px; vertical-align: middle;"></th>
+							<th>Наименование ДО</th>
+							<th>Код</th>
+							<th>Примечание</th>
+							<th>РБ</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Зап.1"></td>
+							<td><input class="input-cell" value="041"></td>
+							<td><input class="input-cell" value="Вкл. режима записи 1"></td>
+							<td><input class="input-cell" value="11С861"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Вкл.В2"></td>
+							<td><input class="input-cell" value="053"></td>
+							<td><input class="input-cell" value="Вкл. режима воспроизведения обр."></td>
+							<td><input class="input-cell" value="11С861"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Вкл.В6"></td>
+							<td><input class="input-cell" value="055"></td>
+							<td><input class="input-cell" value="Вкл. режима воспроизведения"></td>
+							<td><input class="input-cell" value="11С861"></td>
+						</tr>
+						<tr>
+							<td><input class="vds-RTS-checkbox" type="checkbox" onclick="showCheckboxMenu(this)"></td>
+							<td><input class="input-cell" value="Вкл.НП1"></td>
+							<td><input class="input-cell" value="506"></td>
+							<td><input class="input-cell" value="Вкл. режима НП передачи ТМИ"></td>
+							<td><input class="input-cell" value="11С861"></td>
+						</tr>
+					</tbody>
+				</table>
+				<div class="modal-window-pagination" id="list-of-commands_pagination"></div>	
+			</div>
+			<div class="modal-window_content-bottom footer-modal">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="apply-menu-button">Применить</button>
+			</div>
+		</div>	
+	</div>
+	<div class="modal-window" id="composition-rts-sr">
+		<div class="modal-window_content composition-rts-sr_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Состав РТС СР</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="composition-rts-sr_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>СР</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div data-id="23" class="selection-element active">
+							<span>Луч-А5</span>
+						</div>
+						<div data-id="24" class="selection-element">
+							<span>Луч-Б5</span>
+						</div>
+						<div data-id="25" class="selection-element">
+							<span>Луч-В5</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Состав средств</span>
+						<div class="selected-element">
+							<span>Луч-А5</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div data-id="101" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c104</span>
+						</div>
+						<div data-id="102" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c204</span>
+						</div>
+						<div data-id="103" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c154</span>
+						</div>
+						<div data-id="104" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c61</span>
+						</div>
+						<div data-id="105" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c09</span>
+						</div>
+						<div data-id="106" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c37</span>
+						</div>
+						<div data-id="107" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c39</span>
+						</div>
+						<div data-id="108" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c57</span>
+						</div>
+						<div data-id="109" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c75</span>
+						</div>
+						<div data-id="110" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c61</span>
+						</div>
+						<div data-id="111" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c79</span>
+						</div>
+						<div data-id="112" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c99</span>
+						</div>
+						<div data-id="113" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c28</span>
+						</div>
+						<div data-id="114" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c22</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="composition-rts-kip">
+		<div class="modal-window_content composition-rts-kip_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Состав РТС КИП</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="composition-rts-kip_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>КИП</span>
+					</div>
+					<div class="selection-place" style="display: flex; flex-wrap: wrap;">
+						<div class="selection-element active">
+							<span>ИП-1</span>
+						</div>
+						<div class="selection-element">
+							<span>ИП-3</span>
+						</div>
+						<div class="selection-element">
+							<span>ИП-5</span>
+						</div>
+						<div class="selection-element">
+							<span>об.413</span>
+						</div>
+						<div class="selection-element">
+							<span>ОКИК-8 пл.101</span>
+						</div>
+						<div class="selection-element">
+							<span>ОКИК-8 пл.104</span>
+						</div>
+						<div class="selection-element">
+							<span>ПЭ-9</span>
+						</div>
+						<div class="selection-element">
+							<span>ВКИП</span>
+						</div>
+						<div class="selection-element">
+							<span>ЗКИП</span>
+						</div>
+						<div class="selection-element">
+							<span>ЦКИП</span>
+						</div>
+						<div class="selection-element">
+							<span>ПЭ-9</span>
+						</div>
+						<div class="selection-element">
+							<span>ПЭ-13</span>
+						</div>
+						<div class="selection-element">
+							<span>ПЭ-14</span>
+						</div>
+						<div class="selection-element">
+							<span>ПЭ-15</span>
+						</div>
+						<div class="selection-element">
+							<span>ИП-5</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Состав средств</span>
+						<div class="selected-element">
+							<span>ИП-1</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div data-id="101" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c104</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="102" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c204</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="103" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c154</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="104" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c61</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="105" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c09</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="106" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c37</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="107" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c39</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="108" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c57</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="109" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c75</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="110" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c61</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="111" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c79</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="112" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c99</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="113" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c28</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+						<div data-id="114" class="selection-checkbox">
+							<input type="checkbox">
+							<span>c22</span>
+							<div style=" width: 1px; border-left: 1px solid #ccc; background-color: #ccc; margin-left: 5px;"></div>
+							<input class = "composition-rts-kip_number" type="number"></input>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="composition-bik-rb">
+		<div class="modal-window_content composition-bik-rb_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Состав БИК РБ</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="composition-bik-rb_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>Тип РБ</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div class="selection-element active">
+							<span>Бриз-М</span>
+						</div>
+						<div class="selection-element">
+							<span>Фрегат</span>
+						</div>
+						<div class="selection-element">
+							<span>КВТК</span>
+						</div>
+						<div class="selection-element">
+							<span>Икар</span>
+						</div>
+						<div class="selection-element">
+							<span>Волга</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Список систем</span>
+						<div class="selected-element">
+							<span>Бриз-М</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Пирит-РБ-ДМ</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>АСН (НАП)</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БПО 38Г6-М</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ЦК-1</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ЦК-М6</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ЦК-РБВ</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ДМ</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ДМ-01</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БР-9ДМ-05</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Квант-ВД</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>НААР</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ВААР</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Пирит-РБс</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БПО 38Гб</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="ground-means">
+		<div class="modal-window_content ground-means_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Наземные средства</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="ground-means_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>Система БИК РБ</span>
+					</div>
+					<div class="selection-place" style="display: flex; flex-wrap: wrap;">
+						<div class="selection-element active">
+							<span>Квант-ВД</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ДМ-01</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ДМ-05</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ДМ</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ЦК-1</span>
+						</div>
+						<div class="selection-element">
+							<span>ВААР</span>
+						</div>
+						<div class="selection-element">
+							<span>Пирит-РБ-ДМ</span>
+						</div>
+						<div class="selection-element">
+							<span>БПО 38Г6-М</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ЦК-М6</span>
+						</div>
+						<div class="selection-element">
+							<span>БР-9ЦК-РБВ</span>
+						</div>
+						<div class="selection-element">
+							<span>НААР</span>
+						</div>
+						<div class="selection-element">
+							<span>АСН(НАП)</span>
+						</div>
+						<div class="selection-element">
+							<span>ППУ Тест-РБ</span>
+						</div>
+						<div class="selection-element">
+							<span>БПО 38Г6</span>
+						</div>
+						<div class="selection-element">
+							<span>БРМ "Ритм-KU"</span>
+						</div>
+						<div class="selection-element">
+							<span>НАП Р-737-01</span>
+						</div>
+						<div class="selection-element">
+							<span>ППУ "База-РБ"</span>
+						</div>
+						<div class="selection-element">
+							<span>Пирит-РБс</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Список средств</span>
+						<div class="selected-element">
+							<span>Квант-ВД</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с36</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с99</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с86</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с39</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с37</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с37</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с75</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с79</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с29</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с76</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с96</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с60</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с77</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с25</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с105</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с61</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с09</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с28</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с57</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="types-rkn">
+		<div class="modal-window_content types-rkn_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Виды РКН</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="types-rkn_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>РН</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div class="selection-element active">
+							<span>Протон-М</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-ФГ</span>
+						</div>
+						<div class="selection-element">
+							<span>Ангара-А5</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-2</span>
+						</div>
+						<div class="selection-element">
+							<span>Тест-РН</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Виды РБ</span>
+						<div class="selected-element">
+							<span>Протон-М</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Фрегат</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Бриз-М</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>11С861</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>11С861-03</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>14С48</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>БВ "Волга"</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="means-kip-ksiso">
+		<div class="modal-window_content means-kip-ksiso_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Средства КИП КСИСО</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="means-kip-ksiso_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>РН</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div class="selection-element active">
+							<span>Протон-М</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-ФГ</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-2</span>
+						</div>
+						<div class="selection-element">
+							<span>Ангара-А5</span>
+						</div>
+						<div class="selection-element">
+							<span>тест-РН</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Список средств</span>
+						<div class="selected-element">
+							<span>Протон-М</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с104</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с105</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с204</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с205</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с304</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с305</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с09</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с29</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с36</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с39</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с60</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с25</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с37</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с57</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с75</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с76</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с77</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с79</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>с96</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="composition-kip-ksiso">
+		<div class="modal-window_content composition-kip-ksiso_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Состав КИП КСИСО</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="composition-kip-ksiso_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>РН</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div class="selection-element active">
+							<span>Протон-М</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-ФГ</span>
+						</div>
+						<div class="selection-element">
+							<span>Ангара-А5</span>
+						</div>
+						<div class="selection-element">
+							<span>Союз-2</span>
+						</div>
+						<div class="selection-element">
+							<span>Зенит</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Список средств</span>
+						<div class="selected-element">
+							<span>Протон-М</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Об.413</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ОКИК-8 пл.101</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-8</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-17</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-18</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-20</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-6</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-9</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ОИП-3</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-15</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-14</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ЦКИП</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ЗКИП</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ6</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-1</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-2</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-3</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-5</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-7</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-4</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-13</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div class="modal-window" id="composition-nku-rb">
+		<div class="modal-window_content composition-nku-rb_content">
+			<div class="modal-window-type2_content-top">
+				<div style="display: flex; align-items: center;">
+					<span class="headline">Состав НКУ (НИК) РБ</span>		
+				</div>	
+				<button type="button" class="close-buttons" id="composition-nku-rb_close"><img src="images/close.png" style="width:24px; height:24px"></button>
+			</div>
+			<div class="modal-window-type2_content-mid">
+				<div class = "content-mid_top-block">
+					<div class="top-block_header" style="font-size: 16px; font-weight: 600;">
+						<span>НКУ (НИК) РБ</span>
+					</div>
+					<div class="selection-place" style="display: flex;">
+						<div data-id = "briz" class="selection-element active">
+							<span>НИК РБ "Бриз-М"</span>
+						</div>
+						<div data-id = "11C" class="selection-element">
+							<span>НИК РБ "11С861"</span>
+						</div>
+						<div data-id = "freg" class="selection-element">
+							<span>НИК РБ "Фрегат"</span>
+						</div>
+						<div class="selection-element">
+							<span>НИК РБ "11С861-03"</span>
+						</div>
+						<div class="selection-element">
+							<span>НИК РБ "14С48"</span>
+						</div>
+						<div class="selection-element">
+							<span>НИК РБ "БВ Волга"</span>
+						</div>
+					</div>
+				</div>
+				<div class = "content-mid_bottom-block">
+					<div class="bottom-block_header" style="display: flex;">
+						<span style="font-size: 16px; font-weight: 600;">Список КИП</span>
+						<div class="selected-element">
+							<span>НИК РБ "Бриз-М"</span>
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap;">
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>Об.413</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ОКИК-8 пл.101</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-8</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-17</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-18</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-20</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-6</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-9</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ОИП-3</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-15</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-14</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ЦКИП</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ЗКИП</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ6</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-1</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-2</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-3</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ИП-5</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-7</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-4</span>
+						</div>
+						<div class="selection-checkbox">
+							<input type="checkbox">
+							<span>ПЭ-13</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-window-type2_content-bottom">
+				<button class="modal-menu-buttons">Отмена</button>
+				<button onclick="apllyButtonType2('composition-nku-rb')" class="modal-menu-buttons">Применить</button>
+			</div>
+		</div>
+	</div>
+	<div id="checkbox-menu" class="checkbox-menu">
+		<div id="selected-count" style="text-align: center;">Выбрано: 0 элементов</div>
+		<div onclick="clearCheckboxMenu()"><img src="images/close.png" style="width:16px; height:16px"></div>
+		<div onclick="copySelectedRows()"><img src="images/copy.png" style="width:16px; height:16px"></div>
+		<div onclick="deleteSelectedRows()"><img src="images/rubbish-bin.png" style="width:16px; height:16px"></div>
+	</div>
+	<div id="list-of-starts_menu" class="list-of-starts_menu hidden">
+		<div onclick="clearSelectionMainTable()" class = "list-of-starts_menu_button" id="clear-selection">
+			<img src="images/close.png" width="20" height="20"></img>
+		</div>
+		<div onclick="openEditMenu()"  class = "list-of-starts_menu_button" id="edit-button">
+			<img src="images/edit.png" width="20" height="20"></img>
+		</div>
+		<div onclick="copySelectedRowMainTable()" class = "list-of-starts_menu_button" id="copy-button">
+			<img src="images/copy.png" width="20" height="20"></img>
+		</div>
+		<div onclick="deleteSelectedRowMainTable()" class = "list-of-starts_menu_button" id="delete-button">
+			<img src="images/trash-alt-solid (1).svg" width="20" height="20"></img>
+		</div>
+	</div>
+	<script src="scripts/script.js"></script>
+</body>
+</html>
